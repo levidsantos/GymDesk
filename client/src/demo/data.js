@@ -19,8 +19,8 @@ function nextId() { return _nextId++ }
 
 export function createDemoData() {
   const units = [
-    { id: 1, slug: 'power', name: 'Muscle Power', phone: '5511900001111', email: 'contato@musclepower.com.br' },
-    { id: 2, slug: 'evolution', name: 'Muscle Evolution', phone: '5511900002222', email: 'contato@muscleevolution.com.br' },
+    { id: 1, slug: 'power', name: 'Muscle Power', phone: '5511000000001', email: 'contato.power@example.com' },
+    { id: 2, slug: 'evolution', name: 'Muscle Evolution', phone: '5511000000002', email: 'contato.evolution@example.com' },
   ]
 
   const plans = [
@@ -79,7 +79,7 @@ export function createDemoData() {
   }
 
   // 1. Lucas Ferreira — Power Semestral, ativo, em dia
-  const lucas = createStudent({ name: 'Lucas Ferreira', email: 'lucas.ferreira@email.com', phone: '11987654321', birthDate: '1998-03-12' })
+  const lucas = createStudent({ name: 'Lucas Ferreira', email: 'lucas.ferreira@email.com', phone: '11000000011', birthDate: '1998-03-12' })
   const lucasEnrollId = createEnrollment({ studentId: lucas.studentId, planId: 2, startDate: '2026-07-10', endDate: '2026-12-10' })
   const lucasInst = createInstallments({ enrollmentId: lucasEnrollId, startDate: '2026-07-10', durationMonths: 6, monthlyPrice: 55 })
   payInstallment(lucasInst[0], '2026-07-10', 55)
@@ -89,7 +89,7 @@ export function createDemoData() {
   payInstallment(lucasInst[4], '2026-11-10', 55)
 
   // 2. Beatriz Oliveira — Evolution Anual, ativa, em dia
-  const beatriz = createStudent({ name: 'Beatriz Oliveira', email: 'beatriz.oliveira@email.com', phone: '21976543210', birthDate: '2001-08-25' })
+  const beatriz = createStudent({ name: 'Beatriz Oliveira', email: 'beatriz.oliveira@email.com', phone: '21000000012', birthDate: '2001-08-25' })
   const beatrizEnrollId = createEnrollment({ studentId: beatriz.studentId, planId: 7, startDate: '2026-05-01', endDate: '2027-04-01' })
   const beatrizInst = createInstallments({ enrollmentId: beatrizEnrollId, startDate: '2026-05-01', durationMonths: 12, monthlyPrice: 85 })
   for (let i = 0; i < 7; i++) {
@@ -98,7 +98,7 @@ export function createDemoData() {
   }
 
   // 3. Rafael Mendes — Power Mensal, ativo, 1 mensalidade vencida
-  const rafael = createStudent({ name: 'Rafael Mendes', email: 'rafael.mendes@email.com', phone: '11965432109', birthDate: '1995-11-30' })
+  const rafael = createStudent({ name: 'Rafael Mendes', email: 'rafael.mendes@email.com', phone: '11000000013', birthDate: '1995-11-30' })
   const rafaelEnroll1 = createEnrollment({ studentId: rafael.studentId, planId: 1, startDate: '2026-09-15', endDate: '2026-09-15', status: 'inactive', inactivatedAt: '2026-10-16 00:00:00' })
   const rafaelInst1 = createInstallments({ enrollmentId: rafaelEnroll1, startDate: '2026-09-15', durationMonths: 1, monthlyPrice: 60 })
   payInstallment(rafaelInst1[0], '2026-09-15', 60)
@@ -106,14 +106,14 @@ export function createDemoData() {
   createInstallments({ enrollmentId: rafaelEnroll2, startDate: '2026-12-01', durationMonths: 1, monthlyPrice: 60 })
 
   // 4. Juliana Costa — Evolution Trimestral, ativa, em dia
-  const juliana = createStudent({ name: 'Juliana Costa', email: 'juliana.costa@email.com', phone: '31998765432', birthDate: '2000-02-14' })
+  const juliana = createStudent({ name: 'Juliana Costa', email: 'juliana.costa@email.com', phone: '31000000014', birthDate: '2000-02-14' })
   const julianaEnrollId = createEnrollment({ studentId: juliana.studentId, planId: 5, startDate: '2026-10-01', endDate: '2026-12-01' })
   const julianaInst = createInstallments({ enrollmentId: julianaEnrollId, startDate: '2026-10-01', durationMonths: 3, monthlyPrice: 95 })
   payInstallment(julianaInst[0], '2026-10-01', 95)
   payInstallment(julianaInst[1], '2026-11-01', 95)
 
   // 5. Thiago Almeida — Power Anual, inativo, histórico preservado
-  const thiago = createStudent({ name: 'Thiago Almeida', email: 'thiago.almeida@email.com', phone: '11954321098', birthDate: '1992-06-08', status: 'inactive' })
+  const thiago = createStudent({ name: 'Thiago Almeida', email: 'thiago.almeida@email.com', phone: '11000000015', birthDate: '1992-06-08', status: 'inactive' })
   const thiagoEnrollId = createEnrollment({ studentId: thiago.studentId, planId: 3, startDate: '2025-08-01', endDate: '2026-07-01', status: 'inactive', inactivatedAt: '2026-07-02 00:00:00' })
   const thiagoInst = createInstallments({ enrollmentId: thiagoEnrollId, startDate: '2025-08-01', durationMonths: 12, monthlyPrice: 50 })
   for (let i = 0; i < 10; i++) {
@@ -124,7 +124,7 @@ export function createDemoData() {
   cancelInstallment(thiagoInst[11])
 
   // 6. Mariana Lopes — sem matrícula, primeiro acesso
-  createStudent({ name: 'Mariana Lopes', email: 'mariana.lopes@email.com', phone: '21987651234', birthDate: '2003-12-01', mustChangePassword: true })
+  createStudent({ name: 'Mariana Lopes', email: 'mariana.lopes@email.com', phone: '21000000016', birthDate: '2003-12-01', mustChangePassword: true })
 
   return { units, plans, accounts, students, enrollments, installments, payments, addMonths, nextId }
 }

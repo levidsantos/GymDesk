@@ -10,9 +10,9 @@
  *   3. Insere 6 alunos fictícios com cenários variados
  *
  * Credenciais de demonstração:
- *   Admin:   admin@email.com / (definida via .env)
+ *   Admin:   conta definida por ADMIN_EMAIL/ADMIN_PASSWORD no server/.env
  *   Alunos:  <email> / senha123
- *   Mariana Lopes (mariana@email.com) tem must_change_password=1 (primeiro acesso)
+ *   Mariana Lopes (mariana.lopes@email.com) tem must_change_password=1 (primeiro acesso)
  */
 
 const path = require('path')
@@ -146,7 +146,7 @@ function seedDemo() {
   const lucas = createStudent({
     name: 'Lucas Ferreira',
     email: 'lucas.ferreira@email.com',
-    phone: '11987654321',
+    phone: '11000000011',
     birthDate: '1998-03-12',
   })
   const lucasPlan = getPlanId('power', 'Semestral') // 6 meses, R$55
@@ -174,7 +174,7 @@ function seedDemo() {
   const beatriz = createStudent({
     name: 'Beatriz Oliveira',
     email: 'beatriz.oliveira@email.com',
-    phone: '21976543210',
+    phone: '21000000012',
     birthDate: '2001-08-25',
   })
   const beatrizPlan = getPlanId('evolution', 'Anual') // 12 meses, R$85
@@ -201,7 +201,7 @@ function seedDemo() {
   const rafael = createStudent({
     name: 'Rafael Mendes',
     email: 'rafael.mendes@email.com',
-    phone: '11965432109',
+    phone: '11000000013',
     birthDate: '1995-11-30',
   })
   const rafaelPlan = getPlanId('power', 'Mensal') // 1 mês, R$60
@@ -241,7 +241,7 @@ function seedDemo() {
   const juliana = createStudent({
     name: 'Juliana Costa',
     email: 'juliana.costa@email.com',
-    phone: '31998765432',
+    phone: '31000000014',
     birthDate: '2000-02-14',
   })
   const julianaPlan = getPlanId('evolution', 'Trimestral') // 3 meses, R$95
@@ -265,7 +265,7 @@ function seedDemo() {
   const thiago = createStudent({
     name: 'Thiago Almeida',
     email: 'thiago.almeida@email.com',
-    phone: '11954321098',
+    phone: '11000000015',
     birthDate: '1992-06-08',
     status: 'inactive',
   })
@@ -296,7 +296,7 @@ function seedDemo() {
   createStudent({
     name: 'Mariana Lopes',
     email: 'mariana.lopes@email.com',
-    phone: '21987651234',
+    phone: '21000000016',
     birthDate: '2003-12-01',
     mustChangePassword: 1,
   })
