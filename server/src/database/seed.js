@@ -2,8 +2,8 @@ const { getDatabase } = require('./db')
 const bcrypt = require('bcryptjs')
 
 const UNITS = [
-  { slug: 'power',     name: 'Muscle Power',     phone: '5511900001111', email: 'contato@musclepower.com.br'     },
-  { slug: 'evolution', name: 'Muscle Evolution',  phone: '5511900002222', email: 'contato@muscleevolution.com.br' },
+  { slug: 'power',     name: 'Muscle Power',     phone: '5511000000001', email: 'contato.power@example.com'     },
+  { slug: 'evolution', name: 'Muscle Evolution',  phone: '5511000000002', email: 'contato.evolution@example.com' },
 ]
 
 const PLANS = [
@@ -54,7 +54,14 @@ function seedAdminAccount(db) {
   const email    = process.env.ADMIN_EMAIL
   const password = process.env.ADMIN_PASSWORD
 
-  if (!email || !password) return
+  if (!email || !password) {
+    const hasAdmin = db.prepare("SELECT 1 FROM accounts WHERE role = 'admin' LIMIT 1").get()
+    if (!hasAdmin) {
+      console.warn('[Aviso] Nenhuma conta administrativa foi criada: ADMIN_EMAIL e ADMIN_PASSWORD não estão definidos.')
+      console.warn('        Copie server/.env.example para server/.env, defina os dois valores e reinicie o servidor.')
+    }
+    return
+  }
 
   const existing = db.prepare('SELECT 1 FROM accounts WHERE email = ?').get(email.toLowerCase())
   if (existing) return

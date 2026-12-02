@@ -38,6 +38,8 @@ cd client
 VITE_DEMO=true npx vite
 ```
 
+No Windows (PowerShell): `$env:VITE_DEMO = "true"; npx vite`. No cmd: `set VITE_DEMO=true && npx vite`.
+
 Acesse `http://localhost:5173`.
 
 ### Modo normal (com backend)
@@ -55,7 +57,7 @@ cd client
 VITE_DEMO=true npx vite build
 ```
 
-O resultado é gerado em `client/dist/` e pode ser publicado em qualquer serviço de hospedagem de sites estáticos.
+No PowerShell: `$env:VITE_DEMO = "true"; npx vite build`. O resultado é gerado em `client/dist/` e pode ser publicado em qualquer serviço de hospedagem de sites estáticos.
 
 ### Configuração para Vercel
 
@@ -77,6 +79,8 @@ Para publicar na Vercel:
 ---
 
 ## Contas disponíveis
+
+> **Atenção:** `admin123` e `senha123` são credenciais **exclusivas do modo demonstrativo**, com dados fictícios. Nunca as utilize em ambientes reais ou de produção. No modo local, o administrador é o definido em `ADMIN_EMAIL`/`ADMIN_PASSWORD` no `server/.env`.
 
 | E-mail | Senha | Perfil | Cenário |
 |---|---|---|---|

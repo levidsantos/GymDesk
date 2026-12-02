@@ -25,21 +25,22 @@ function createTables() {
   }
 
   // Migração: garante colunas novas em bancos criados antes desta versão
+  // (só se a tabela já existir; em banco novo ela é criada abaixo já com todas as colunas)
   const cols = db.pragma('table_info(students)').map(c => c.name)
-  if (!cols.includes('email')) {
+  if (cols.length > 0 && !cols.includes('email')) {
     db.exec("ALTER TABLE students ADD COLUMN email TEXT")
     db.exec("CREATE UNIQUE INDEX IF NOT EXISTS uq_students_email ON students (email) WHERE email IS NOT NULL")
   }
-  if (!cols.includes('status')) {
+  if (cols.length > 0 && !cols.includes('status')) {
     db.exec("ALTER TABLE students ADD COLUMN status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive'))")
   }
 
   // Migração: adiciona phone e email na tabela units (contatos da academia)
   const unitCols = db.pragma('table_info(units)').map(c => c.name)
-  if (!unitCols.includes('phone')) {
+  if (unitCols.length > 0 && !unitCols.includes('phone')) {
     db.exec("ALTER TABLE units ADD COLUMN phone TEXT")
   }
-  if (!unitCols.includes('email')) {
+  if (unitCols.length > 0 && !unitCols.includes('email')) {
     db.exec("ALTER TABLE units ADD COLUMN email TEXT")
   }
 

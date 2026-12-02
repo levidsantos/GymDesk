@@ -2,6 +2,8 @@
 
 Sistema web acadêmico de gerenciamento das academias **Muscle Power** e **Muscle Evolution**.
 
+> **Projeto acadêmico e demonstrativo.** Todos os dados exibidos são fictícios. O backend local não está preparado para hospedagem pública (veja [Limitações de segurança](#limitações-de-segurança)).
+
 Projeto desenvolvido como protótipo funcional, com foco em simplicidade, organização e facilidade de manutenção. Permite gerenciar alunos, matrículas, mensalidades, pagamentos e regras de acesso por meio de uma interface administrativa e um portal do aluno.
 
 ---
@@ -87,15 +89,24 @@ npm run install:all
 cp server/.env.example server/.env
 ```
 
-O arquivo `.env` contém:
+O arquivo `server/.env` contém:
 
 ```
 PORT=3001
 DB_PATH=database/gymdesk.db
 NODE_ENV=development
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=troque-esta-senha
 ```
 
-O banco de dados SQLite é criado automaticamente na primeira execução, com o schema, as unidades, os planos e a conta de administrador.
+| Variável | Descrição |
+|---|---|
+| `PORT` | Porta do backend (padrão `3001`). |
+| `DB_PATH` | Caminho do arquivo SQLite, relativo à raiz do projeto. |
+| `NODE_ENV` | Ambiente de execução. |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Conta de administrador criada na primeira execução. Os valores do exemplo são demonstrativos: **defina os seus no `server/.env`**. |
+
+O banco de dados SQLite é criado automaticamente na primeira execução, com o schema, as unidades e os planos. A conta de administrador só é criada se `ADMIN_EMAIL` e `ADMIN_PASSWORD` estiverem definidos e a conta ainda não existir; caso contrário, o servidor exibe um aviso no console. Alterar essas variáveis depois não modifica uma conta já criada.
 
 ### Executar em desenvolvimento
 
@@ -119,7 +130,7 @@ Para popular o banco com alunos fictícios:
 node server/src/database/seed-demo.js
 ```
 
-Esse script limpa os dados de alunos existentes e insere 6 alunos com cenários variados. Veja a seção [Contas de demonstração](#contas-de-demonstração) para as credenciais.
+Esse script limpa os dados de alunos existentes e insere 6 alunos fictícios com cenários variados (senha `senha123`). Use apenas em banco local de desenvolvimento. O administrador do modo local é o definido em `ADMIN_EMAIL`/`ADMIN_PASSWORD`; `admin@email.com` / `admin123` existe somente no modo demonstrativo.
 
 ---
 
@@ -127,14 +138,41 @@ Esse script limpa os dados de alunos existentes e insere 6 alunos com cenários 
 
 O GymDesk possui um modo demonstrativo que funciona inteiramente no navegador, sem depender do backend ou do banco de dados. Nesse modo, todos os dados são mantidos em memória e as chamadas à API são simuladas por um módulo de mock.
 
+### Diferenças entre os modos
+
+| Aspecto | Modo local | Modo demonstrativo |
+|---|---|---|
+| Backend e banco | Express + SQLite | Não utilizados |
+| Dados | Persistidos no SQLite | Em memória, reiniciados ao recarregar |
+| Administrador | Definido no `server/.env` | `admin@email.com` / `admin123` |
+| Ativação | `npm run dev` | `VITE_DEMO=true` |
+
 ### Executar localmente
+
+Linux/macOS (bash):
 
 ```bash
 cd client
 VITE_DEMO=true npx vite
 ```
 
+Windows (PowerShell):
+
+```powershell
+cd client
+$env:VITE_DEMO = "true"; npx vite
+```
+
+Windows (cmd):
+
+```bat
+cd client
+set VITE_DEMO=true && npx vite
+```
+
 ### Gerar build para publicação
+
+Use a mesma variável `VITE_DEMO=true` (sintaxe do seu terminal) antes de `npx vite build`:
 
 ```bash
 cd client
@@ -149,7 +187,9 @@ Para mais detalhes, consulte [docs/modo-demonstracao.md](docs/modo-demonstracao.
 
 ## Contas de demonstração
 
-Disponíveis tanto no modo local (após executar o `seed-demo.js`) quanto no modo demonstrativo (`VITE_DEMO=true`).
+> **Atenção:** `admin123` e `senha123` são credenciais **exclusivas do modo demonstrativo**, associadas a dados fictícios. Nunca as utilize em ambientes reais ou de produção.
+
+Os alunos estão disponíveis no modo demonstrativo (`VITE_DEMO=true`) e, no modo local, após executar o `seed-demo.js`. A conta `admin@email.com` / `admin123` existe apenas no modo demonstrativo.
 
 | Perfil | E-mail | Senha | Cenário |
 |---|---|---|---|
@@ -176,6 +216,19 @@ Disponíveis tanto no modo local (após executar o `seed-demo.js`) quanto no mod
 - [Guia de uso](docs/guia-de-uso.md) — Como utilizar as funcionalidades do sistema.
 - [Regras de negócio](docs/regras-de-negocio.md) — Planos, matrículas, mensalidades e regras de acesso.
 - [Modo demonstrativo](docs/modo-demonstracao.md) — Configuração e funcionamento do modo frontend-only.
+
+---
+
+## Limitações de segurança
+
+O GymDesk é um protótipo acadêmico para execução local. Pontos conhecidos:
+
+- O backend **não está preparado para hospedagem pública**: a origem do CORS é fixa em `http://localhost:5173` e o cookie de sessão não usa a flag `secure`.
+- Não há limite de tentativas de login, cabeçalhos de segurança adicionais (ex.: helmet) nem proteção CSRF dedicada (o cookie usa `sameSite=lax`).
+- Sessões expiradas não são removidas automaticamente do banco.
+- A validação dos dados recebidos pela API é básica.
+- No modo demonstrativo, a autenticação é simulada no navegador e as credenciais são públicas.
+- A fonte Inter é carregada do Google Fonts.
 
 ---
 
